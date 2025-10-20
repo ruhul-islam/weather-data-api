@@ -1,3 +1,4 @@
+from database import WeatherData, session
 from weather import Weather
 
 
@@ -16,6 +17,29 @@ def main():
     my_weather.get_mean_temp()
     my_weather.get_max_wind_speed()
     my_weather.get_sum_precip()
+
+    # Populate the database table with weather data
+    weather_record = WeatherData(
+        latitude=my_weather.latitude,
+        longitude=my_weather.longitude,
+        month=my_weather.month,
+        day=my_weather.day,
+        year=my_weather.year,
+        avg_temp=my_weather.avg_temp,
+        max_temp=my_weather.max_temp,
+        min_temp=my_weather.min_temp,
+        avg_wind_speed=my_weather.avg_wind_speed,
+        max_wind_speed=my_weather.max_wind_speed,
+        min_wind_speed=my_weather.min_wind_speed,
+        sum_precip=my_weather.sum_precip,
+        max_precip=my_weather.max_precip,
+        min_precip=my_weather.min_precip
+    )
+
+    # Add and commit
+    session.add(weather_record)
+    session.commit()
+    print("Weather data inserted successfully!")
 
 
 if __name__ == "__main__":
