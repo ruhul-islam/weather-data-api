@@ -33,7 +33,7 @@ class Weather:
         self.max_precip = None
 
     # c2
-    # Helper method to get data for 5 years
+    # Helper method to get data for 5 years by calling the API
     def _get_temp_data(self, daily_param):
         values = []
 

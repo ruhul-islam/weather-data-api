@@ -18,6 +18,11 @@ def main():
     my_weather.get_max_wind_speed()
     my_weather.get_sum_precip()
 
+    # Clear existing data from the table (for testing purposes)
+    session.query(WeatherData).delete()
+    session.commit()
+    print("Previous data cleared from database")
+
     # Populate the database table with weather data
     weather_record = WeatherData(
         latitude=my_weather.latitude,
@@ -40,6 +45,23 @@ def main():
     session.add(weather_record)
     session.commit()
     print("Weather data inserted successfully!")
+
+    # C6: Query and display stored data
+    result = session.query(WeatherData).where(WeatherData.id == 1).first()
+
+    if result:
+        print(f"Location: ({result.latitude}, {result.longitude}) on {result.month}/{result.day}/{result.year}")
+        print(f"  Avg Temp: {result.avg_temp:.2f} °F")
+        print(f"  Min Temp: {result.min_temp:.2f} °F")
+        print(f"  Max Temp: {result.max_temp:.2f} °F")
+        print(f"  Avg Wind Speed: {result.avg_wind_speed:.2f} mph")
+        print(f"  Min Wind Speed: {result.min_wind_speed:.2f} mph")
+        print(f"  Max Wind Speed: {result.max_wind_speed:.2f} mph")
+        print(f"  Total Precipitation: {result.sum_precip:.2f} in")
+        print(f"  Min Precipitation: {result.min_precip:.2f} in")
+        print(f"  Max Precipitation: {result.max_precip:.2f} in")
+    else:
+        print("No data found in database.")
 
 
 if __name__ == "__main__":
